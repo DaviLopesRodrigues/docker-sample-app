@@ -9,3 +9,5 @@ COPY . .
 RUN apk add --no-cache python3 g++ make
 # O ENV serve para definir uma variável de ambiente (formato NOME=valor)
 ENV NODE_ENV=production
+# O EXPOSE documenta a porta que a aplicação vai utilizar dentro do container
+EXPOSE 3000
