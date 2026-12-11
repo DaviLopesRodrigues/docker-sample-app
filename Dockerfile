@@ -5,3 +5,5 @@ WORKDIR /app
 # O COPY serve para copiar arquivos do diretório local para a imagem.
 # Os pontos (. .) indicam copiar todos arquivos do diretório (primeiro ponto) para o diretório definido no WORKDIR (segundo ponto)
 COPY . .
+# O RUN executa comandos durante o build da imagem (ex: instala dependências)
+RUN apk add --no-cache python3 g++ make
