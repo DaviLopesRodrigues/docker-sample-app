@@ -1,2 +1,7 @@
-# O comando FROM define uma imagem (puxada di Docker Hub) base para construir a minha imagem.
+# O FROM define uma imagem (puxada do Docker Hub) base para construir a minha imagem.
 FROM node:lts-alpine
+# O WORKDIR define (caso não exista, é criada) a pasta de trabalho dentro da imagem
+WORKDIR /app
+# O COPY serve para copiar arquivos do diretório local para a imagem.
+# Os pontos (. .) indicam copiar todos arquivos do diretório (primeiro ponto) para o diretório definido no WORKDIR (segundo ponto)
+COPY . .
