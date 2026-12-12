@@ -7,7 +7,11 @@ WORKDIR /app
 COPY . .
 # O RUN executa comandos durante o build da imagem (ex: instala dependências)
 RUN apk add --no-cache python3 g++ make
+RUN RUN npm install -g yarn
+RUN yarn install --production
 # O ENV serve para definir uma variável de ambiente (formato NOME=valor)
 ENV NODE_ENV=production
 # O EXPOSE documenta a porta que a aplicação vai utilizar dentro do container
 EXPOSE 3000
+# O CMD define um comando executado no momento do run (container é iniciado)
+CMD ["node", "src/index.js"]
