@@ -15,6 +15,8 @@ RUN yarn install --production
 ENV NODE_ENV=production
 # O EXPOSE documenta a porta que a aplicação vai utilizar dentro do container
 EXPOSE 3000
+# O comando cria a pasta antes do user e depois da permissão ao user
+RUN mkdir -p /etc/todos && chown davilopes:dev /etc/todos
 # O USER fala para utilizar o usuário criado acima (meu)
 USER davilopes
 # O CMD define um comando executado no momento do run (container é iniciado)
