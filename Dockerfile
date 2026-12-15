@@ -2,6 +2,10 @@
 FROM node:lts-alpine
 # O WORKDIR define (caso não exista, é criada) a pasta de trabalho dentro da imagem
 WORKDIR /app
+# A instrução é para criar um grupo e usuário para que as instruções dentro da imagem sejam executadas no user(é uma boa prática)
+RUN addgroup dev && adduser -S -G davilopes dev
+# O USER fala para utilizar o usuário criado acima (meu)
+USER davilopes
 # O COPY serve para copiar arquivos do diretório local para a imagem.
 # Os pontos (. .) indicam copiar todos arquivos do diretório (primeiro ponto) para o diretório definido no WORKDIR (segundo ponto)
 COPY . .
